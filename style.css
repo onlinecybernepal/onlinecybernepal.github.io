@@ -453,6 +453,65 @@ iframe{
     bottom:20px;
     right:20px;
 }
+    
+/* PROFESSIONAL MOBILE NAVIGATION */
+
+.navbar {
+    z-index: 1030;
+}
+
+.navbar-toggler {
+    border: 2px solid #0B2D5B;
+    padding: 8px 12px;
+    border-radius: 10px;
+}
+
+.navbar-toggler:focus {
+    box-shadow: 0 0 0 3px rgba(11,45,91,.15);
+}
+
+.nav-link {
+    padding: 12px 15px !important;
+    border-radius: 8px;
+}
+
+.nav-link.active {
+    color: #D72638 !important;
+    background: #fff1f2;
+}
+
+@media (max-width: 991px) {
+
+    .navbar-collapse {
+        background: #fff;
+        padding: 15px;
+        margin-top: 12px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0,0,0,.08);
+    }
+
+    .navbar-nav {
+        align-items: stretch !important;
+    }
+
+    .navbar-nav .nav-item {
+        margin-left: 0 !important;
+        margin-bottom: 5px;
+    }
+
+    .navbar-nav .nav-link {
+        display: block;
+        padding: 12px 15px !important;
+    }
+
+    .navbar-nav .btn {
+        display: block;
+        margin-top: 10px;
+        text-align: center;
+    }
+
+}
+
 
 }
 /* Floating WhatsApp Button */
