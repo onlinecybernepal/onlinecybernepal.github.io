@@ -633,6 +633,15 @@ box-shadow:0 0 0 .2rem rgba(215,38,56,.25)!important;
     word-break:break-word;
 }
 
+.contact-card{
+    max-width:350px;
+    margin:auto;
+}
+
+/* PASTE THE NEW DESIGN UPGRADE CSS BELOW THIS LINE */
+
+/* Your new design CSS goes here */
+
 }
 .service-card,
 .category-card,
