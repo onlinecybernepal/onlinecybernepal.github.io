@@ -1,20 +1,26 @@
-// Initialize AOS
-AOS.init({
-    duration: 1000,
-    once: true
-});
+
+// Initialize AOS safely
+if (typeof AOS !== "undefined") {
+    AOS.init({
+        duration: 1000,
+        once: true,
+        offset: 80
+    });
+}
 
 // Service Search
 const searchInput = document.getElementById("serviceSearch");
 
 if (searchInput) {
-    searchInput.addEventListener("keyup", function () {
-        const value = this.value.toLowerCase();
+    searchInput.addEventListener("input", function () {
+        const value = this.value.toLowerCase().trim();
 
-        document.querySelectorAll(".card, .service-card, .category-card").forEach(item => {
-            item.style.display = item.innerText.toLowerCase().includes(value)
-                ? ""
-                : "none";
+        document.querySelectorAll(
+            ".card, .service-card, .category-card"
+        ).forEach(item => {
+            item.style.display = item.innerText
+                .toLowerCase()
+                .includes(value) ? "" : "none";
         });
     });
 }
@@ -22,28 +28,32 @@ if (searchInput) {
 // Smooth Scroll
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener("click", function (e) {
-        e.preventDefault();
+        const href = this.getAttribute("href");
 
-        const target = document.querySelector(this.getAttribute("href"));
+        if (!href || href === "#") return;
+
+        const target = document.querySelector(href);
 
         if (target) {
+            e.preventDefault();
             target.scrollIntoView({
-                behavior: "smooth"
+                behavior: "smooth",
+                block: "start"
             });
         }
     });
 });
 
 // Navbar Shadow on Scroll
-window.addEventListener("scroll", function () {
-    const navbar = document.querySelector(".navbar");
+const navbar = document.querySelector(".navbar");
 
-    if (window.scrollY > 20) {
-        navbar.classList.add("shadow");
-    } else {
-        navbar.classList.remove("shadow");
-    }
-});
-window.onload = function () {
+if (navbar) {
+    window.addEventListener("scroll", function () {
+        navbar.classList.toggle("shadow", window.scrollY > 20);
+    });
+}
+
+// Start Website at Top
+window.addEventListener("load", function () {
     window.scrollTo(0, 0);
-};
+});
