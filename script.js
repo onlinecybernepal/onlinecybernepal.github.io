@@ -57,3 +57,47 @@ if (navbar) {
 window.addEventListener("load", function () {
     window.scrollTo(0, 0);
 });
+
+// ACTIVE NAVBAR MENU HIGHLIGHTING
+
+const sections = document.querySelectorAll(
+    "#Home, #services, #about, #contact"
+);
+
+const menuLinks = document.querySelectorAll(
+    ".navbar-nav a.nav-link"
+);
+
+function updateActiveMenu() {
+    let currentSection = "Home";
+
+    const scrollPosition = window.scrollY + 180;
+
+    sections.forEach(section => {
+        if (scrollPosition >= section.offsetTop) {
+            currentSection = section.id;
+        }
+    });
+
+    // Highlight Contact when the visitor reaches the bottom
+    if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 5
+    ) {
+        currentSection = "contact";
+    }
+
+    menuLinks.forEach(link => {
+        link.classList.remove("active");
+
+        if (link.getAttribute("href") === "#" + currentSection) {
+            link.classList.add("active");
+        }
+    });
+}
+
+window.addEventListener("scroll", updateActiveMenu, {
+    passive: true
+});
+
+window.addEventListener("load", updateActiveMenu);
